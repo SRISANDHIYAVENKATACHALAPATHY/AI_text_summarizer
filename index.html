@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Text Summarizer</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #6246c5;
+        }
+
+        textarea {
+            width: 95%;
+            height: 180px;
+            padding: 10px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #6246c5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 15px;
+        }
+
+        #result {
+            background: #f0efff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>✨ AI Text Summarizer</h1>
+    <p>Convert long paragraphs into short summaries</p>
+
+    <textarea id="inputText"
+    placeholder="Enter your paragraph here..."></textarea>
+
+    <br>
+
+    <button onclick="summarize()">Generate Summary</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+function summarize() {
+
+    let text = document.getElementById("inputText").value;
+
+    if (text.trim() === "") {
+        alert("Please enter a paragraph!");
+        return;
+    }
+
+    let sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+
+    let summary = sentences.slice(0, Math.ceil(sentences.length / 2)).join(" ");
+
+    document.getElementById("result").innerHTML =
+    "<h3>Generated Summary</h3><p></p>";
+
+    document.querySelector("#result p").textContent = summary;
+}
+</script>
+
+</body>
+</html>
